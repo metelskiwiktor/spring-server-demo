@@ -54,3 +54,25 @@ public ResponseEntity<User> getUser(@PathVariable Long id) {
 
 Po uruchomieniu aplikacji endpoint jest dostępny pod adresem:
 `GET http://localhost:8080/users/1`
+
+## 4. Dodanie zasobu (4-add-resource)
+
+**@PostMapping** służy do tworzenia nowych zasobów poprzez żądania HTTP POST.
+
+Kluczowe elementy:
+- **@PostMapping("/users")** - endpoint do tworzenia użytkownika
+- **@RequestBody** - automatyczne mapowanie JSON z body żądania na obiekt Java
+- **ResponseEntity.created()** - zwraca status 201 Created
+- **Content-Type: application/json** - nagłówek określający format danych
+
+Przykład endpointu:
+```java
+@PostMapping("/users")
+public ResponseEntity<User> saveUser(@RequestBody User user) {
+    // logika zapisywania użytkownika
+    return ResponseEntity.created(location).body(savedUser);
+}
+```
+
+Endpoint dostępny pod: `POST http://localhost:8080/users`
+Body żądania zawiera dane użytkownika w formacie JSON.
