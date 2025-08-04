@@ -34,3 +34,23 @@ Serwer uruchamia się automatycznie wraz z aplikacją Spring Boot - nie trzeba d
 
 <img src="img.png" alt="img" width="600">
 
+## 3. Dodanie endpointu (3-first-endpoint)
+
+**@GetMapping** to adnotacja służąca do mapowania żądań HTTP GET na metody kontrolera.
+
+Podstawowe elementy:
+- **@RestController** - klasa obsługująca żądania HTTP i zwracająca dane (JSON)
+- **@GetMapping("/users")** - endpoint dostępny pod adresem GET `/users`
+- **ResponseEntity** - wrapper pozwalający kontrolować status HTTP i nagłówki
+
+Przykład prostego endpointu:
+```java
+@GetMapping("/users/{id}")
+public ResponseEntity<User> getUser(@PathVariable Long id) {
+    // logika pobierania użytkownika
+    return ResponseEntity.ok(user);
+}
+```
+
+Po uruchomieniu aplikacji endpoint jest dostępny pod adresem:
+`GET http://localhost:8080/users/1`
