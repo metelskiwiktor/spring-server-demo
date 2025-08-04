@@ -93,7 +93,7 @@ Parametry żądania:
 Przykład endpointu:
 ```java
 @PutMapping("/users/{id}")
-public ResponseEntity<User> updateUser(@PathVariable Long id, 
+public ResponseEntity<User> updateUser(@PathVariable Long id,
                                        @RequestBody User user) {
     // logika aktualizacji użytkownika
     return ResponseEntity.ok(updatedUser);
@@ -101,3 +101,29 @@ public ResponseEntity<User> updateUser(@PathVariable Long id,
 ```
 
 Endpoint dostępny pod: `PUT http://localhost:8080/users/1`
+
+## 6. Nagłówki i autentykacja (6-request-header)
+
+**@RequestHeader** pozwala na odczytywanie nagłówków HTTP przesyłanych w żądaniu.
+
+Zastosowania:
+- **Autentykacja** - token dostępu w nagłówku `Authorization`
+- **Metadane** - informacje o kliencie, języku, typie treści
+- **Śledzenie** - identyfikatory sesji, żądań
+
+Przykłady użycia:
+```java
+@PostMapping("/login")
+public ResponseEntity<String> loginUser(@RequestHeader("Authorization") String token) {
+    // logika weryfikacji tokenu
+    return ResponseEntity.ok("Login successful");
+}
+
+@GetMapping("/profile")
+public ResponseEntity<User> getUserProfile(@RequestHeader("User-Token") String userToken) {
+    // pobranie profilu na podstawie tokenu
+    return ResponseEntity.ok(userProfile);
+}
+```
+
+Nagłówki są przesyłane w każdym żądaniu HTTP i mogą zawierać dane uwierzytelniające lub dodatkowe informacje o żądaniu.
