@@ -36,4 +36,38 @@ public class UserController {
         URI location = URI.create("/api/users/" + user.id());
         return ResponseEntity.created(location).body(user);
     }
+
+    @PutMapping("/users/{id}")
+    public ResponseEntity<User> updateUser(@PathVariable Long id,
+                                           @RequestBody UpdateUserRequest request) {
+        for (int i = 0; i < users.size(); i++) {
+            User user = users.get(i);
+            if (user.id().equals(id)) {
+                User updatedUser = new User(id, request.name(), request.email());
+                users.set(i, updatedUser);
+                return ResponseEntity.ok(updatedUser);
+            }
+        }
+
+        return ResponseEntity.notFound().build();
+    }
+
+    @PatchMapping("/users/{id}")
+    public ResponseEntity<User> partialUpdateUser(@PathVariable Long id,
+                                                  @RequestParam(required = false) String name,
+                                                  @RequestParam(required = false) String email) {
+        for (int i = 0; i < users.size(); i++) {
+            User user = users.get(i);
+            if (user.id().equals(id)) {
+                String newName = name != null ? name : user.name();
+                String newEmail = email != null ? email : user.email();
+
+                User updatedUser = new User(id, newName, newEmail);
+                users.set(i, updatedUser);
+                return ResponseEntity.ok(updatedUser);
+            }
+        }
+
+        return ResponseEntity.notFound().build();
+    }
 }

@@ -76,3 +76,28 @@ public ResponseEntity<User> saveUser(@RequestBody User user) {
 
 Endpoint dostępny pod: `POST http://localhost:8080/users`
 Body żądania zawiera dane użytkownika w formacie JSON.
+
+## 5. Aktualizacja zasobu (5-update-resource)
+
+**@PutMapping** i **@PatchMapping** służą do aktualizacji istniejących zasobów.
+
+Różnice:
+- **PUT** - pełna aktualizacja zasobu (zastąpienie całego obiektu)
+- **PATCH** - częściowa aktualizacja (modyfikacja wybranych pól)
+
+Parametry żądania:
+- **@PathVariable** - parametr z URL (np. `/users/{id}`)
+- **@RequestParam** - parametr z query string (np. `?name=Jan`)
+- **@RequestBody** - dane z body żądania
+
+Przykład endpointu:
+```java
+@PutMapping("/users/{id}")
+public ResponseEntity<User> updateUser(@PathVariable Long id, 
+                                       @RequestBody User user) {
+    // logika aktualizacji użytkownika
+    return ResponseEntity.ok(updatedUser);
+}
+```
+
+Endpoint dostępny pod: `PUT http://localhost:8080/users/1`
